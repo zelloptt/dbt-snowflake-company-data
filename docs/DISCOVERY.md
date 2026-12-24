@@ -37,7 +37,7 @@ Nine of the ~370 objects in the share. Everything else is out of scope.
 
 All of them are **secure views**, not tables. `INFORMATION_SCHEMA.TABLES.ROW_COUNT`
 and `BYTES` are `NULL` for every one of them, confirming the trap already
-recorded in `CLAUDE.md`. Every count above is a real `count(*)`.
+recorded in `AGENTS.md`. Every count above is a real `count(*)`.
 
 ## Column reference
 
@@ -213,7 +213,7 @@ rows; only the company-level mart inner-joins to the spine.
 the 2,918,929 rows. `PRIMARY_TICKER` is populated on 19,565.
 
 **Consequence:** any model built on `GLOBAL_TICKERS` compiles, runs, and
-returns nothing. Per `CLAUDE.md` ground rule 3 the column is not modelled.
+returns nothing. Per `AGENTS.md` ground rule 3 the column is not modelled.
 `OPENFIGI_SECURITY_INDEX.GLOBAL_TICKERS` is a different column and is
 populated; do not confuse them.
 

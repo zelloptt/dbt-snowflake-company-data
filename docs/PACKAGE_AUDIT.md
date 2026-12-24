@@ -101,7 +101,7 @@ Resolved inside a package model installed into a consumer project:
 | `snoco_schema` | yes | its declared value |
 | `snoco_company_enabled` | yes, `true` | `True` |
 
-`CLAUDE.md`'s known trap holds exactly as written on dbt-core 1.12.0. The
+`AGENTS.md`'s known trap holds exactly as written on dbt-core 1.12.0. The
 comment at `dbt_project.yml:22-31` is accurate.
 
 That caveat is now closed: the sources file exists and reads both vars.
@@ -143,7 +143,7 @@ table, which lags.
 
 | Flag | Default in 1.12.0 | Consequence here |
 |---|---|---|
-| `require_generic_test_arguments_property` | **True** | `CLAUDE.md` ground rule 5 confirmed. Generic test arguments must nest under `arguments:`. |
+| `require_generic_test_arguments_property` | **True** | `AGENTS.md` ground rule 5 confirmed. Generic test arguments must nest under `arguments:`. |
 | `validate_macro_args` | **True** | The published docs table still shows this as default-false. It is on, and the package's four macros parse under it on 1.10.8, 1.10.15 and 1.12.0. |
 | `require_unique_project_resource_names` | False | Not yet enforced; the `snoco` infix satisfies it pre-emptively. |
 | `require_ref_searches_node_package_before_root` | False | Worth watching now that models `ref()` each other. Every `ref()` target is `snoco`-prefixed, so a consumer collision is unlikely either way. |
@@ -155,9 +155,9 @@ table, which lags.
 | **MED** | `CONTRIBUTING.md:45` requires "CI must pass, including the Fusion lane" and `RELEASE.md:19` says "Confirm CI is green on `main`". There is no `.github/workflows/` directory. Both documents promise a gate that does not exist. | **Open.** Out of scope for this session (no code to test yet), but it must land before the first release or the runbook is fiction. |
 | **MED** | `README.md` linked `DECISIONLOG.md` and `CONTRIBUTING.md` relatively. Neither ships, so both 404 for the person most likely to click them: someone reading the README inside their own `dbt_packages/`. | **Fixed.** Both are now absolute GitHub URLs. |
 | **LOW** | `RELEASE.md:21` instructs bumping the version in `integration_tests/dbt_project.yml`. That file does not exist. | **Open.** A landmine in the release runbook; resolves itself when the integration project is built. |
-| **LOW** | `deactivate_for_fusion` (`dbt_project.yml:75`) is the one var that follows neither the `snoco_` nor the `snoco__` convention in `CLAUDE.md`'s naming table, and it is declared in the *package's* vars. dbt Labs declare it in the *integration test project's* vars instead (`dbt-project-evaluator`). | **Verified working, no change made.** Tested: a global `--vars '{"deactivate_for_fusion": true}'` **does** override the package-scoped declaration, which is exactly how `run_fusion_tests.sh` invokes it. The escape hatch functions. Worth either moving it to `integration_tests/dbt_project.yml` when that exists, or noting the deliberate exception in `CLAUDE.md`. |
+| **LOW** | `deactivate_for_fusion` (`dbt_project.yml:75`) is the one var that follows neither the `snoco_` nor the `snoco__` convention in `AGENTS.md`'s naming table, and it is declared in the *package's* vars. dbt Labs declare it in the *integration test project's* vars instead (`dbt-project-evaluator`). | **Verified working, no change made.** Tested: a global `--vars '{"deactivate_for_fusion": true}'` **does** override the package-scoped declaration, which is exactly how `run_fusion_tests.sh` invokes it. The escape hatch functions. Worth either moving it to `integration_tests/dbt_project.yml` when that exists, or noting the deliberate exception in `AGENTS.md`. |
 | **INFO** | CLI `--vars` is always global. `--vars '{"snowflake_company_data": {"x": true}}'` silently does nothing. It defines a global var *named* `snowflake_company_data`. Package scoping only works in `dbt_project.yml`. | Verified. Worth knowing before writing the CI lane. |
-| **INFO** | The reasoning at `dbt_project.yml:22-31` for leaving `snoco_database` undeclared rules out declaring it as `null`, which is correct. It does not rule out declaring it with a real value, which would also work and would put the default where users look. | Not changed. `CLAUDE.md` states the current choice as settled; raising it only so the alternative is on the record. |
+| **INFO** | The reasoning at `dbt_project.yml:22-31` for leaving `snoco_database` undeclared rules out declaring it as `null`, which is correct. It does not rule out declaring it with a real value, which would also work and would put the default where users look. | Not changed. `AGENTS.md` states the current choice as settled; raising it only so the alternative is on the record. |
 | **INFO** | `.github/CODEOWNERS:15` assigns `/.github/workflows/`, which does not exist yet. | Harmless; correct once CI lands. |
 
 ## 5a. Findings from external review, 2026-08-08
@@ -188,7 +188,7 @@ reasoning even though the failure did not reproduce.
 | Check | Result |
 |---|---|
 | `.gitignore` blocks credential patterns | **PASS.** All 9 patterns from the brief ignored, plus `.envrc`, `secrets.env`, `service-account-*.json`, `*.pem`, `*.key`, `.user.yml`, `scratch/`, `*.local.sql` |
-| Files that must stay trackable | **PASS.** `integration_tests/profiles.yml.example`, `CLAUDE.md`, `integration_tests/package-lock.yml`, `README.md` all trackable |
+| Files that must stay trackable | **PASS.** `integration_tests/profiles.yml.example`, `AGENTS.md`, `integration_tests/package-lock.yml`, `README.md` all trackable |
 | Credential-shaped paths ever in history | **NONE** |
 | Credential-shaped content in history | **NONE.** The only greps that fire are `env_var()` references in `profiles.yml.example` and the grep command itself quoted inside the old `SETUP.md`. No literal ever committed. |
 | Largest blob in history | `BUILD-PROMPT.md`, 37 KB. No data extract. |

@@ -195,7 +195,7 @@ lrwxr-xr-x  snowflake_company_data -> /private/tmp/.../probe
 ls dbt_packages/snowflake_company_data/
 ```
 ```
-CHANGELOG.md CLAUDE.md CONTRIBUTING.md DECISIONLOG.md LICENSE README.md
+AGENTS.md CHANGELOG.md CONTRIBUTING.md DECISIONLOG.md LICENSE README.md
 RELEASE.md analyses dbt_project.yml docs integration_tests macros models
 packages.yml seeds snapshots tests
 ```
@@ -289,7 +289,7 @@ archiving it:
   excluded   .github/workflows/should_not_ship.yml
   excluded   docs/should_not_ship.md
   excluded   docs/BUILD-PROMPT.md
-  excluded   CLAUDE.md
+  excluded   AGENTS.md
   excluded   CONTRIBUTING.md
   excluded   DECISIONLOG.md
   excluded   RELEASE.md
