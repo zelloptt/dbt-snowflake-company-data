@@ -41,11 +41,14 @@
 
 # Contributor-facing documentation. Someone debugging inside dbt_packages/
 # needs README.md and CHANGELOG.md. They do not need our conventions file,
-# our contribution guide, our decision log, or our release runbook.
+# our contribution guide, our decision log, our release runbook, or our review
+# and security guidance.
 /AGENTS.md           export-ignore
 /CONTRIBUTING.md     export-ignore
 /DECISIONLOG.md      export-ignore
 /RELEASE.md          export-ignore
+/REVIEW.md           export-ignore
+/SECURITY.md         export-ignore
 
 # Repo plumbing that carries no meaning inside dbt_packages/.
 /.gitattributes      export-ignore
