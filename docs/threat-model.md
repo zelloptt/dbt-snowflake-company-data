@@ -3,18 +3,16 @@
 Threat model for the `snowflake_company_data` dbt package and the people who install it. Revisit it
 when the package gains a hook, macro that runs SQL, dependency, source or workflow.
 
-## Summary for Codex Security
+## Summary
 
-Paste this into the repository's threat model in Codex Security.
-
-> Open source dbt package for Snowflake. It runs in the installer's account with the installer's dbt
-> role, reads Snowflake's free public company data and optionally one relation the installer names,
-> and builds tables and views in the installer's database. Installer vars are trusted configuration;
-> source data is untrusted. The package has no hooks or grants. It is distributed by git tag. Pull
-> requests, including from forks, run in GitHub Actions; only same-repository runs get warehouse
-> secrets. Prioritize SQL that writes outside the package's models, source values reaching SQL or
-> Jinja as code, workflow secret handling, dependency and release integrity, and any real or
-> redistributed data in fixtures.
+Open source dbt package for Snowflake. It runs in the installer's account with the installer's dbt
+role, reads Snowflake's free public company data and optionally one relation the installer names,
+and builds tables and views in the installer's database. Installer vars are trusted configuration;
+source data is untrusted. The package has no hooks or grants. It is distributed by git tag. Pull
+requests, including from forks, run in GitHub Actions; only same-repository runs get warehouse
+secrets. Prioritize SQL that writes outside the package's models, source values reaching SQL or
+Jinja as code, workflow secret handling, dependency and release integrity, and any real or
+redistributed data in fixtures.
 
 ## System
 
