@@ -1,6 +1,7 @@
 # Conventions for `dbt-snowflake-company-data`
 
 Read this before making any change. It exists so sessions do not drift from the decisions already made.
+Security rules are in `SECURITY.md` and `docs/threat-model.md`; review focus is in `REVIEW.md`.
 
 ## What this repo is
 

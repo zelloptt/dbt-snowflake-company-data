@@ -147,7 +147,7 @@ vars:
 # No models/staging/tmp/ layer. Fivetran's exists to give
 # fill_staging_columns a relation to introspect and to union multiple
 # connectors. We do neither: there is one share, every consumer reads the same
-# objects, and CLAUDE.md ground rule 7 rejects the schema-drift shim outright.
+# objects, and AGENTS.md ground rule 7 rejects the schema-drift shim outright.
 # A tmp layer here would be indirection with nothing on the other end.
 #
 # ---------------------------------------------------------------------------

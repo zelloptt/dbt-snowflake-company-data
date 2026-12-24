@@ -106,7 +106,7 @@ submitting, because the document changes.
 | No hard-coded table references; `ref`/`source` instead | MUST | Met. Every relation is a CTE, a `ref()`, or a var defaulting to `source()`. Verified by grep: no bare dotted identifier in any `from` or `join` |
 | Mechanism to enable/disable subsets | MAY | Met. Five `_enabled` flags |
 | Mechanism to customise source table location | SHOULD | Met. `snoco_database`, `snoco_schema`, and a relation var per object |
-| Does not assume database/schema names in sources | SHOULD | Met. Both are overridable vars. They carry defaults, which is not the same as assuming; see ground rule 2 in `CLAUDE.md` |
+| Does not assume database/schema names in sources | SHOULD | Met. Both are overridable vars. They carry defaults, which is not the same as assuming; see ground rule 2 in `AGENTS.md` |
 | Assumes table names | MAY | Yes, deliberately. Explicitly permitted, and the objects come from a known listing |
 | `require-dbt-version` declared | MUST | Met. `[">=1.10.8", "<3.0.0"]` |
 | Allows subsequent minor and patch releases | SHOULD | Met, and wider: the ceiling also admits Fusion's 2.x |
@@ -137,7 +137,7 @@ hubcap SHOULDs the use of dbt Core's cross-database macros. This package uses
 and does not use `dbt.concat()`, `dbt.length()` or `dbt.split_part()`, writing
 `||`, `length()` and `split_part()` directly instead.
 
-The reason is ground rule 9 in `CLAUDE.md`: this package is Snowflake-only by
+The reason is ground rule 9 in `AGENTS.md`: this package is Snowflake-only by
 necessity, because the data source is a Snowflake Marketplace share. A portable
 wrapper around a function that will only ever compile for one adapter is
 indirection with nothing behind it. Type macros are different and are used

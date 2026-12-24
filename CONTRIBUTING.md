@@ -85,7 +85,7 @@ fixture and a test fails, read the assertion before you change the expectation:
 
 **Fixtures must be synthetic.** Seeds derived from the Snowflake share would constitute redistribution and are not covered by our license. Every company in `integration_tests/seeds/` is invented.
 
-**Read [CLAUDE.md](CLAUDE.md).** It documents the naming conventions, ground rules, and the known traps in this dataset. It applies to human contributors too, and [docs/DISCOVERY.md](docs/DISCOVERY.md) is the measured source of truth for column names and shapes.
+**Read [AGENTS.md](AGENTS.md).** It documents the naming conventions, ground rules, and the known traps in this dataset. It applies to human contributors too, and [docs/DISCOVERY.md](docs/DISCOVERY.md) is the measured source of truth for column names and shapes.
 
 **Every model needs:**
 
